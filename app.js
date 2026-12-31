@@ -63,7 +63,6 @@ for(const s of [0,1]){const act=()=>{if(st.act!==s){st.act=s;chips()}};$('card'+
  q.oninput=show;q.onfocus=show;q.onblur=()=>setTimeout(()=>{if(!l.contains(document.activeElement))l.hidden=true},150);q.onkeydown=e=>{if(e.key==='Enter'){const r=find();if(r.length)choose(r[0])}if(e.key==='Escape')l.hidden=true};
  $('g'+s).oninput=e=>{st.name[s]=e.target.value;if(M)draw()};
  $('p'+s).onclick=e=>{e.stopPropagation();st.multi[s]=!st.multi[s];st.act=s;q.value='';l.hidden=true;chips();if(st.multi[s])q.focus({preventScroll:true});else if(!st.s[1-s].length){st.act=1-s;chips();$('q'+(1-s)).focus({preventScroll:true})}}}
-$('sw').onclick=()=>{st.s.reverse();st.name.reverse();st.multi.reverse();st.act=1-st.act;$('g0').value=st.name[0];$('g1').value=st.name[1];update(false)};
 
 // ---------- results
 const press=(id,v)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v)};
